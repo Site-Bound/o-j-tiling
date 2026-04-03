@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="OJ Tiling – expert floor, wall, bathroom and wetroom tiling services. Professional, reliable and fully insured. Serving customers across the local area. Get a free quote today.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="OJ Tiling | Professional Tiling Services">
+  <meta property="og:description" content="Expert tiling services for homes across the local area. Floor tiling, wall tiling, bathrooms, kitchen splashbacks and wetroom installation. Fully insured. Free quotes.">
+  <meta property="og:type" content="website">
+  <title>OJ Tiling | Professional Tiling Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Semi+Condensed:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HomeAndConstructionBusiness",
+    "name": "OJ Tiling",
+    "description": "Professional tiling services including floor tiling, wall tiling, bathroom tiling, kitchen splashbacks, wetroom installation, and grout repairs.",
+    "url": "",
+    "serviceType": ["Floor Tiling", "Wall Tiling", "Bathroom Tiling", "Kitchen Splashbacks", "Wetroom Installation", "Grout Repairs"],
+    "areaServed": {
+      "@type": "Country",
+      "name": "United Kingdom"
+    },
+    "priceRange": "££",
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Tiling Services"
+    }
+  }
+  </script>
+  <style>
+    /* ===== VARIABLES ===== */
+    :root {
+      --bg-cream: #f4efe8;
+      --bg-dark: #1c1f26;
+      --bg-slate: #252b35;
+      --accent: #c8933a;
+      --accent-hover: #dba84e;
+      --accent-muted: rgba(200,147,58,0.15);
+      --text-primary: #1c1f26;
+      --text-secondary: #5c5650;
+      --text-light: #f4efe8;
+      --text-muted-light: rgba(244,239,232,0.65);
+      --border-light: #e8e0d5;
+      --border-gold: rgba(200,147,58,0.3);
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-ui: 'Barlow Semi Condensed', sans-serif;
+      --font-body: 'Lora', serif;
+      --transition: 0.3s ease;
+      --shadow: 0 4px 24px rgba(0,0,0,0.12);
+      --shadow-lg: 0 16px 56px rgba(0,0,0,0.22);
+      --tile-grid:
+        linear-gradient(rgba(200,147,58,0.12) 2px, transparent 2px) 0 0 / 80px 80px,
+        linear-gradient(90deg, rgba(200,147,58,0.12) 2px, transparent 2px) 0 0 / 80px 80px;
+    }
+
+    /* ===== RESET ===== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-cream);
+      color: var(--text-primary);
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(32px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .fade-up {
+      opacity: 0;
+      animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .delay-1 { animation-delay: 0.15s; }
+    .delay-2 { animation-delay: 0.32s; }
+    .delay-3 { animation-delay: 0.49s; }
+    .delay-4 { animation-delay: 0.66s; }
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .scroll-reveal.visible { opacity: 1; transform: translateY(0); }
+    .scroll-reveal-delay-1 { transition-delay: 0.1s; }
+    .scroll-reveal-delay-2 { transition-delay: 0.2s; }
+    .scroll-reveal-delay-3 { transition-delay: 0.3s; }
+    .scroll-reveal-delay-4 { transition-delay: 0.4s; }
+    .scroll-reveal-delay-5 { transition-delay: 0.5s; }
+    .scroll-reveal-delay-6 { transition-delay: 0.6s; }
+
+    /* ===== SHARED LAYOUT ===== */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+    .section-label {
+      display: inline-block;
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.25rem;
+    }
+    .btn {
+      display: inline-block;
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.9rem 2.2rem;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg-dark);
+      border-color: var(--accent);
+    }
+    .btn-primary:hover {
+      background: transparent;
+      color: var(--accent);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--text-light);
+      border-color: rgba(244,239,232,0.5);
+    }
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .btn-dark {
+      background: var(--bg-dark);
+      color: var(--text-light);
+      border-color: var(--bg-dark);
+    }
+    .btn-dark:hover {
+      background: transparent;
+      color: var(--bg-dark);
+    }
+
+    /* ===== HEADER ===== */
+    .site-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: var(--bg-dark);
+      border-bottom: 2px solid var(--accent);
+      transition: var(--transition);
+    }
+    .site-header.scrolled {
+      background: rgba(28,31,38,0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+    .logo {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      letter-spacing: 0.06em;
+      color: var(--text-light);
+      flex-shrink: 0;
+    }
+    .logo span { color: var(--accent); }
+    .main-nav ul {
+      display: flex;
+      align-items: center;
+      gap: 2.25rem;
+    }
+    .main-nav a {
+      font-family: var(--font-ui);
+      font-weight: 600;
+      font-size: 0.82rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      transition: color var(--transition);
+      position: relative;
+      padding-bottom: 2px;
+    }
+    .main-nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 2px;
+      background: var(--accent);
+      transition: width var(--transition);
+    }
+    .main-nav a:hover { color: var(--accent); }
+    .main-nav a:hover::after { width: 100%; }
+    .nav-cta {
+      background: var(--accent) !important;
+      color: var(--bg-dark) !important;
+      padding: 0.55rem 1.4rem !important;
+      font-weight: 700 !important;
+    }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover { background: var(--accent-hover) !important; color: var(--bg-dark) !important; }
+    .mobile-menu-btn {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+    }
+    .mobile-menu-btn span {
+      display: block;
+      width: 26px;
+      height: 2px;
+      background: var(--text-light);
+      transition: var(--transition);
+      transform-origin: center;
+    }
+    .mobile-menu-btn.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .mobile-menu-btn.active span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .mobile-menu-btn.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background-color: var(--bg-dark);
+      overflow: hidden;
+    }
+    .hero-tile-grid {
+      position: absolute;
+      inset: 0;
+      background-image: var(--tile-grid);
+      background-color: var(--bg-dark);
+      opacity: 1;
+    }
+    .hero-vignette {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(120deg, rgba(28,31,38,0.85) 40%, rgba(28,31,38,0.3) 70%, rgba(28,31,38,0.6) 100%);
+    }
+    .hero-tile-decor {
+      position: absolute;
+      right: -5%;
+      top: 50%;
+      transform: translateY(-50%) rotate(12deg);
+      width: 55%;
+      aspect-ratio: 1;
+      background-image:
+        linear-gradient(rgba(200,147,58,0.18) 2px, transparent 2px) 0 0 / 60px 60px,
+        linear-gradient(90deg, rgba(200,147,58,0.18) 2px, transparent 2px) 0 0 / 60px 60px;
+      mask-image: radial-gradient(ellipse at 60% 50%, black 20%, transparent 70%);
+      -webkit-mask-image: radial-gradient(ellipse at 60% 50%, black 20%, transparent 70%);
+    }
+    .hero-accent-square {
+      position: absolute;
+      right: 8%;
+      top: 15%;
+      width: 160px;
+      height: 160px;
+      border: 2px solid var(--accent);
+      opacity: 0.25;
+    }
+    .hero-accent-square-inner {
+      position: absolute;
+      right: 9.5%;
+      top: 16.5%;
+      width: 120px;
+      height: 120px;
+      border: 1px solid var(--accent);
+      opacity: 0.15;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      padding-top: 72px;
+      padding-bottom: 8rem;
+    }
+    .hero-eyebrow {
+      font-family: var(--font-ui);
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 2px;
+      background: var(--accent);
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(4.5rem, 11vw, 9.5rem);
+      line-height: 0.88;
+      letter-spacing: 0.02em;
+      color: var(--text-light);
+      margin-bottom: 2rem;
+    }
+    .hero-title .line-two {
+      display: block;
+      color: var(--accent);
+    }
+    .hero-subtitle {
+      font-family: var(--font-body);
+      font-style: italic;
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--text-muted-light);
+      max-width: 480px;
+      line-height: 1.7;
+      margin-bottom: 2.75rem;
+    }
+    .hero-cta-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .hero-scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-muted-light);
+      font-family: var(--font-ui);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      animation: fadeIn 1s 1.2s ease both;
+    }
+    .scroll-mouse {
+      width: 22px;
+      height: 36px;
+      border: 2px solid var(--border-gold);
+      border-radius: 12px;
+      position: relative;
+    }
+    .scroll-mouse::after {
+      content: '';
+      position: absolute;
+      top: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 3px;
+      height: 7px;
+      background: var(--accent);
+      border-radius: 2px;
+      animation: scrollDot 1.6s ease infinite;
+    }
+    @keyframes scrollDot {
+      0%, 100% { opacity: 1; transform: translateX(-50%) translateY(0); }
+      50% { opacity: 0.3; transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ===== INTRO ===== */
+    .intro-section {
+      padding: 7rem 0;
+      background: var(--bg-cream);
+      position: relative;
+    }
+    .intro-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      text-align: center;
+    }
+    .intro-section h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 3.75rem);
+      letter-spacing: 0.03em;
+      color: var(--text-primary);
+      margin-bottom: 1.5rem;
+      line-height: 1;
+    }
+    .intro-section h2 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+    .intro-section p {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      line-height: 1.85;
+    }
+    .gold-rule {
+      width: 60px;
+      height: 3px;
+      background: var(--accent);
+      margin: 2rem auto;
+    }
+
+    /* ===== SERVICES SECTION ===== */
+    .services-section {
+      padding: 7rem 0;
+      background-color: var(--bg-dark);
+      background-image: var(--tile-grid);
+      position: relative;
+    }
+    .services-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+    .services-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 3.75rem);
+      letter-spacing: 0.03em;
+      color: var(--text-light);
+      line-height: 1;
+    }
+    .services-header p {
+      color: var(--text-muted-light);
+      font-size: 1rem;
+      max-width: 500px;
+      margin: 1rem auto 0;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+    }
+    .service-card {
+      background: var(--bg-slate);
+      padding: 2.75rem 2.25rem;
+      transition: background var(--transition), transform var(--transition);
+      position: relative;
+      overflow: hidden;
+      border-top: 3px solid transparent;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(200,147,58,0.06) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .service-card:hover {
+      background: #2d3241;
+      transform: translateY(-4px);
+      border-top-color: var(--accent);
+    }
+    .service-card:hover::before { opacity: 1; }
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 1.5rem;
+      color: var(--accent);
+    }
+    .service-card h3 {
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 0.85rem;
+    }
+    .service-card p {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--text-muted-light);
+      line-height: 1.75;
+      margin-bottom: 1.5rem;
+    }
+    .service-link {
+      font-family: var(--font-ui);
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: gap var(--transition);
+    }
+    .service-link:hover { gap: 0.85rem; }
+    .service-link::after { content: '→'; }
+    .services-footer {
+      text-align: center;
+      margin-top: 3.5rem;
+    }
+
+    /* ===== WHY CHOOSE US ===== */
+    .trust-section {
+      padding: 7rem 0;
+      background: var(--bg-cream);
+      position: relative;
+      overflow: hidden;
+    }
+    .trust-section::before {
+      content: '';
+      position: absolute;
+      right: -10%;
+      top: -20%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(ellipse, rgba(200,147,58,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .trust-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+    .trust-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 3.75rem);
+      letter-spacing: 0.03em;
+      color: var(--text-primary);
+      line-height: 1;
+    }
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+    .trust-item {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      border: 1px solid var(--border-light);
+      background: white;
+      position: relative;
+      transition: box-shadow var(--transition), transform var(--transition);
+    }
+    .trust-item:hover {
+      box-shadow: var(--shadow);
+      transform: translateY(-4px);
+    }
+    .trust-item::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transition: transform var(--transition);
+    }
+    .trust-item:hover::after { transform: scaleX(1); }
+    .trust-icon {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 1.5rem;
+      color: var(--accent);
+    }
+    .trust-item h3 {
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      margin-bottom: 0.75rem;
+    }
+    .trust-item p {
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    /* ===== TESTIMONIALS ===== */
+    .testimonials-section {
+      padding: 7rem 0;
+      background: var(--bg-slate);
+      background-image: var(--tile-grid);
+      position: relative;
+    }
+    .testimonials-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+    .testimonials-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 3.75rem);
+      letter-spacing: 0.03em;
+      color: var(--text-light);
+      line-height: 1;
+    }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .testimonial-card {
+      background: var(--bg-dark);
+      padding: 2.5rem 2rem;
+      position: relative;
+      border-left: 3px solid var(--accent);
+    }
+    .testimonial-quote-mark {
+      font-family: var(--font-display);
+      font-size: 5rem;
+      line-height: 0.6;
+      color: var(--accent);
+      opacity: 0.3;
+      margin-bottom: 1.25rem;
+      display: block;
+    }
+    .testimonial-text {
+      font-family: var(--font-body);
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--text-muted-light);
+      line-height: 1.8;
+      margin-bottom: 1.75rem;
+    }
+    .stars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 1rem;
+    }
+    .stars svg { width: 16px; height: 16px; fill: var(--accent); }
+    .testimonial-author strong {
+      display: block;
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-light);
+    }
+    .testimonial-author span {
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      color: rgba(244,239,232,0.45);
+    }
+
+    /* ===== CTA BANNER ===== */
+    .cta-banner {
+      padding: 6rem 0;
+      background: var(--accent);
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(28,31,38,0.1) 1px, transparent 1px) 0 0 / 60px 60px,
+        linear-gradient(90deg, rgba(28,31,38,0.1) 1px, transparent 1px) 0 0 / 60px 60px;
+    }
+    .cta-banner-inner {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+    .cta-banner h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      letter-spacing: 0.03em;
+      color: var(--bg-dark);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+    .cta-banner p {
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      color: rgba(28,31,38,0.75);
+      margin-bottom: 2.5rem;
+    }
+
+    /* ===== FOOTER ===== */
+    .site-footer {
+      background: var(--bg-dark);
+      color: var(--text-light);
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 4rem 2rem 3rem;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 4rem;
+    }
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      letter-spacing: 0.06em;
+      margin-bottom: 1.25rem;
+      display: block;
+    }
+    .footer-logo span { color: var(--accent); }
+    .footer-brand p {
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      color: var(--text-muted-light);
+      line-height: 1.8;
+      max-width: 290px;
+      margin-bottom: 1.75rem;
+    }
+    .footer-social {
+      display: flex;
+      gap: 0.75rem;
+    }
+    .footer-social a {
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted-light);
+      transition: var(--transition);
+    }
+    .footer-social a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .footer-col h4 {
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+    .footer-col ul { display: flex; flex-direction: column; gap: 0.65rem; }
+    .footer-col a {
+      font-family: var(--font-ui);
+      font-size: 0.9rem;
+      color: var(--text-muted-light);
+      transition: color var(--transition);
+    }
+    .footer-col a:hover { color: var(--accent); }
+    .footer-col address {
+      font-style: normal;
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      color: var(--text-muted-light);
+      line-height: 1.8;
+    }
+    .footer-col address strong {
+      font-family: var(--font-ui);
+      font-weight: 600;
+      color: var(--text-light);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+    .footer-bottom-bar {
+      border-top: 1px solid var(--border-gold);
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.5rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-bottom-bar p {
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      color: rgba(244,239,232,0.35);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .trust-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .mobile-menu-btn { display: flex; }
+      .main-nav {
+        position: fixed;
+        top: 74px; left: 0; right: 0;
+        background: var(--bg-dark);
+        border-top: 1px solid var(--border-gold);
+        padding: 1.75rem 2rem;
+        transform: translateY(-110%);
+        transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        z-index: 999;
+      }
+      .main-nav.open { transform: translateY(0); }
+      .main-nav ul { flex-direction: column; gap: 1.25rem; align-items: flex-start; }
+      .main-nav a { font-size: 1rem; }
+      .nav-cta { padding: 0.7rem 1.5rem !important; }
+      .hero-title { font-size: clamp(3.5rem, 14vw, 6rem); }
+      .hero-cta-group { flex-direction: column; }
+      .services-grid { grid-template-columns: 1fr; gap: 2px; }
+      .trust-grid { grid-template-columns: 1fr 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .footer-bottom-bar { flex-direction: column; align-items: flex-start; }
+      .hero-tile-decor, .hero-accent-square, .hero-accent-square-inner { display: none; }
+    }
+    @media (max-width: 480px) {
+      .trust-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">OJ <span>Tiling</span></a>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html" class="nav-cta">Get a Quote</a></li>
+        </ul>
+      </nav>
+      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-tile-grid"></div>
+      <div class="hero-vignette"></div>
+      <div class="hero-tile-decor" aria-hidden="true"></div>
+      <div class="hero-accent-square" aria-hidden="true"></div>
+      <div class="hero-accent-square-inner" aria-hidden="true"></div>
+      <div class="hero-content">
+        <p class="hero-eyebrow fade-up">Professional Tiling Services</p>
+        <h1 class="hero-title fade-up delay-1" id="hero-heading">
+          Expert Tiling.
+          <span class="line-two">Flawless Finish.</span>
+        </h1>
+        <p class="hero-subtitle fade-up delay-2">
+          Trusted local tiling specialists delivering precision craftsmanship across bathrooms, kitchens, floors and more.
+        </p>
+        <div class="hero-cta-group fade-up delay-3">
+          <a href="contact.html" class="btn btn-primary">Get Your Free Quote</a>
+          <a href="services.html" class="btn btn-outline">View Services</a>
+        </div>
+      </div>
+      <div class="hero-scroll-hint" aria-hidden="true">
+        <div class="scroll-mouse"></div>
+        <span>Scroll</span>
+      </div>
+    </section>
+
+    <!-- INTRO -->
+    <section class="intro-section" aria-labelledby="intro-heading">
+      <div class="intro-inner">
+        <p class="section-label scroll-reveal">About OJ Tiling</p>
+        <h2 class="scroll-reveal scroll-reveal-delay-1" id="intro-heading">Built on <em>craft</em>, delivered with <em>pride</em>.</h2>
+        <div class="gold-rule scroll-reveal scroll-reveal-delay-2"></div>
+        <p class="scroll-reveal scroll-reveal-delay-3">
+          OJ Tiling is a professional tiling service dedicated to delivering exceptional results for homeowners across the local area. From a straightforward bathroom refresh to a full wetroom installation, every job is approached with the same level of care, skill and attention to detail. We work cleanly, communicate clearly and take real pride in a finish that lasts.
+        </p>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services-section" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="services-header">
+          <p class="section-label scroll-reveal">What We Do</p>
+          <h2 class="scroll-reveal scroll-reveal-delay-1" id="services-heading">Our Tiling Services</h2>
+          <p class="scroll-reveal scroll-reveal-delay-2">A complete tiling service for every area of your home.</p>
+        </div>
+        <div class="services-grid">
+
+          <!-- Floor Tiling -->
+          <article class="service-card scroll-reveal">
+            <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="24" width="18" height="18" rx="0.5"/>
+              <rect x="24" y="24" width="20" height="18" rx="0.5"/>
+              <rect x="4" y="6" width="20" height="16" rx="0.5"/>
+              <rect x="26" y="6" width="18" height="16" rx="0.5"/>
+            </svg>
+            <h3>Floor Tiling</h3>
+            <p>Precision-laid floor tiles that stand up to daily life. From porcelain and ceramic to natural stone, we ensure every tile is perfectly levelled and grouted.</p>
+            <a href="services.html#floor-tiling" class="service-link">Learn more</a>
+          </article>
+
+          <!-- Wall Tiling -->
+          <article class="service-card scroll-reveal scroll-reveal-delay-1">
+            <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="4" width="18" height="12" rx="0.5"/>
+              <rect x="26" y="4" width="18" height="12" rx="0.5"/>
+              <rect x="4" y="20" width="18" height="12" rx="0.5"/>
+              <rect x="26" y="20" width="18" height="12" rx="0.5"/>
+              <rect x="4" y="36" width="18" height="8" rx="0.5"/>
+              <rect x="26" y="36" width="18" height="8" rx="0.5"/>
+            </svg>
+            <h3>Wall Tiling</h3>
+            <p>Flawlessly aligned wall tiles for any room in the house. We handle tricky cuts, pipework and uneven surfaces with expert precision.</p>
+            <a href="services.html#wall-tiling" class="service-link">Learn more</a>
+          </article>
+
+          <!-- Bathroom Tiling -->
+          <article class="service-card scroll-reveal scroll-reveal-delay-2">
+            <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 22h32v8a8 8 0 01-8 8H16a8 8 0 01-8-8v-8z"/>
+              <path d="M8 22v-6a4 4 0 014-4h2"/>
+              <path d="M12 12V8"/>
+              <path d="M20 38v4M28 38v4"/>
+              <line x1="4" y1="22" x2="44" y2="22"/>
+            </svg>
+            <h3>Bathroom Tiling</h3>
+            <p>Transform your bathroom with high-quality tiling that combines practicality with aesthetics — walls, floors, shower enclosures and everything in between.</p>
+            <a href="services.html#bathroom-tiling" class="service-link">Learn more</a>
+          </article>
+
+          <!-- Kitchen Splashbacks -->
+          <article class="service-card scroll-reveal scroll-reveal-delay-3">
+            <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="8" width="40" height="24" rx="1"/>
+              <rect x="10" y="14" width="12" height="12" rx="0.5"/>
+              <rect x="26" y="14" width="12" height="12" rx="0.5"/>
+              <line x1="4" y1="36" x2="44" y2="36"/>
+              <line x1="4" y1="40" x2="44" y2="40"/>
+            </svg>
+            <h3>Kitchen Splashbacks</h3>
+            <p>A well-chosen splashback makes the kitchen. We install tiled splashbacks that are easy to clean, beautifully finished and built to last.</p>
+            <a href="services.html#splashbacks" class="service-link">Learn more</a>
+          </article>
+
+          <!-- Wetroom Installation -->
+          <article class="service-card scroll-reveal scroll-reveal-delay-4">
+            <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M24 6c0 0-10 8-10 18a10 10 0 0020 0C34 14 24 6 24 6z"/>
+              <circle cx="24" cy="38" r="2"/>
+              <line x1="20" y1="26" x2="24" y2="30"/>
+              <line x1="28" y1="22" x2="24" y2="26"/>
+            </svg>
+            <h3>Wetroom Installation</h3>
+            <p>Specialist wetroom tiling from floor to ceiling, including tanking, drainage and fully waterproofed surfaces built to rigorous standards.</p>
+            <a href="services.html#wetroom" class="service-link">Learn more</a>
+          </article>
+
+          <!-- Repairs & Re-grouting -->
+          <article class="service-card scroll-reveal scroll-reveal-delay-5">
+            <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 38L30 8l6 4L16 42z"/>
+              <path d="M30 8l4-4 4 4-4 4z"/>
+              <line x1="10" y1="38" x2="6" y2="42"/>
+              <line x1="16" y1="32" x2="22" y2="36"/>
+              <line x1="22" y1="24" x2="28" y2="28"/>
+            </svg>
+            <h3>Repairs &amp; Re-grouting</h3>
+            <p>Cracked tiles, failing grout or dated finishes? We offer honest repair and re-grouting services that restore your tiling without a full replacement.</p>
+            <a href="services.html#repairs" class="service-link">Learn more</a>
+          </article>
+
+        </div>
+        <div class="services-footer scroll-reveal">
+          <a href="services.html" class="btn btn-primary">View All Services</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section class="trust-section" aria-labelledby="trust-heading">
+      <div class="container">
+        <div class="trust-header">
+          <p class="section-label scroll-reveal">Why Choose OJ Tiling</p>
+          <h2 class="scroll-reveal scroll-reveal-delay-1" id="trust-heading">The Standard You Deserve</h2>
+        </div>
+        <div class="trust-grid">
+
+          <div class="trust-item scroll-reveal">
+            <svg class="trust-icon" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M26 6L8 14v12c0 11 8 20 18 22 10-2 18-11 18-22V14L26 6z"/>
+              <polyline points="18 26 24 32 34 22"/>
+            </svg>
+            <h3>Fully Insured</h3>
+            <p>All work is covered by full public liability insurance, giving you complete peace of mind from start to finish.</p>
+          </div>
+
+          <div class="trust-item scroll-reveal scroll-reveal-delay-1">
+            <svg class="trust-icon" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="8" y="14" width="36" height="28" rx="2"/>
+              <polyline points="18 14 18 8 34 8 34 14"/>
+              <line x1="18" y1="26" x2="34" y2="26"/>
+              <line x1="18" y1="32" x2="28" y2="32"/>
+            </svg>
+            <h3>Free Quotes</h3>
+            <p>We provide clear, no-obligation quotations with no hidden costs. You'll know exactly what to expect before any work begins.</p>
+          </div>
+
+          <div class="trust-item scroll-reveal scroll-reveal-delay-2">
+            <svg class="trust-icon" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="26 8 31 18 43 19.5 34.5 27.5 36.5 40 26 34.5 15.5 40 17.5 27.5 9 19.5 21 18"/>
+            </svg>
+            <h3>Quality Guaranteed</h3>
+            <p>Every job is finished to a high standard. We don't cut corners, and we stand behind our workmanship — always.</p>
+          </div>
+
+          <div class="trust-item scroll-reveal scroll-reveal-delay-3">
+            <svg class="trust-icon" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="26" cy="18" r="8"/>
+              <path d="M12 42c0-7.7 6.3-14 14-14s14 6.3 14 14"/>
+              <line x1="36" y1="14" x2="44" y2="10"/>
+              <line x1="38" y1="20" x2="46" y2="20"/>
+            </svg>
+            <h3>Years of Experience</h3>
+            <p>With extensive hands-on experience across all types of tiling projects, you're in skilled and trusted hands.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials-section" aria-labelledby="testimonials-heading">
+      <div class="container">
+        <div class="testimonials-header">
+          <p class="section-label scroll-reveal">Customer Reviews</p>
+          <h2 class="scroll-reveal scroll-reveal-delay-1" id="testimonials-heading">What Our Customers Say</h2>
+        </div>
+        <div class="testimonials-grid">
+
+          <div class="testimonial-card scroll-reveal">
+            <span class="testimonial-quote-mark" aria-hidden="true">"</span>
+            <p class="testimonial-text">OJ Tiling transformed our bathroom completely. The work was neat, professional and finished exactly when promised. We couldn't be happier with the result.</p>
+            <div class="stars" aria-label="5 stars out of 5">
+              <svg viewBox="0 0 16 16"><polygon points="8 1.5 10 6 15 6.5 11.5 9.5 12.5 14.5 8 12 3.5 14.5 4.5 9.5 1 6.5 6 6"/></svg>
+              <svg viewBox="0 0 16 16"><polygon points="8 1.5 10 6 15 6.5 11.5 9.5 12.5 14.5 8 12 3.5 14.5 4.5 9.5 1 6.5 6 6"/></svg>
+              <svg viewBox="0 0 16 16"><polygon points="8 1.5 10 6 15 6.5 11.5 9.5 12.5 14.5 8 12 3.5 14.5 4.5 9.5 1 6.5 6 6"/></svg>
+              <svg viewBox="0 0 16 16"><polygon points="8 1.5 10 6 15 6.5 11.5 9.5 12.5 14.5 8 12 3.5 14.5 4.5 9.5 1 6.5 6 6"/></svg>
+              <svg viewBox="0 0 16 16"><polygon points="8 1.5 10 6 15 6.5 11.5 9.5 12.5 14.5 8 12 3.5 14.5 4.5 9.5 1 6.5 6 6"/></svg>
+            </div>
+            <div class="testimonial-author">
+              <strong>Sarah M.</strong>
+              <span>Bathroom renovation, Local area</span>
+            </div>
+          </div>
+
+          <div class="testimonial-card scroll-reveal scroll-reveal-delay-2">
+            <span class="testimonial-quote-mark" aria-hidden="true">"</span>
+            <p class="testimonial-text">Had a full wetroom installed — the whole process was straightforward and stress-free. The tiling is immaculate and has made such a difference to the house.</p>
+            <div class="stars" aria-label="5 stars out of 5">
+              <svg viewBox="0 0 16 16"><polygon points="8 1.5 10 6 15 6.5 11.5 9.5 12.5 14.5 8 12 3.5 14.5 4.5 9.5 1 6.5 6 6"/></svg>
+              <svg viewBox="0 0 16 16"><polygon points="8 1.5 10 6 15 6.5 11.5 9.5 12.5 14.5 8 12 3.5 14.5 4.5 9.5 1 6.5 6 6"/></svg>
+              <svg viewBox="0 0 16 16"><polygon points="8 1.5 10 6 15 6.5 11.5 9.5 12.5 14.5 8 12 3.5 14.5 4.5 9.5 1 6.5 6 6"/></svg>
+              <svg viewBox="0 0 16 16"><polygon points="8 1.5 10 6 15 6.5 11.5 9.5 12.5 14.5 8 12 3.5 14.5 4.5 9.5 1 6.5 6 6"/></svg>
+              <svg viewBox="0 0 16 16"><polygon points="8 1.5 10 6 15 6.5 11.5 9.5 12.5 14.5 8 12 3.5 14.5 4.5 9.5 1 6.5 6 6"/></svg>
+            </div>
+            <div class="testimonial-author">
+              <strong>James T.</strong>
+              <span>Wetroom installation, Local area</span>
+            </div>
+          </div>
+
+          <div class="testimonial-card scroll-reveal scroll-reveal-delay-4">
+            <span class="testimonial-quote-mark" aria-hidden="true">"</span>
+            <p class="testimonial-text">Really pleased with the kitchen splashback. Turned up when he said he would, kept things clean and the finished job looks brilliant. Would definitely recommend.</p>
+            <div class="stars" aria-label="5 stars out of 5">
+              <svg viewBox="0 0 16 16"><polygon points="8 1.5 10 6 15 6.5 11.5 9.5 12.5 14.5 8 12 3.5 14.5 4.5 9.5 1 6.5 6 6"/></svg>
+              <svg viewBox="0 0 16 16"><polygon points="8 1.5 10 6 15 6.5 11.5 9.5 12.5 14.5 8 12 3.5 14.5 4.5 9.5 1 6.5 6 6"/></svg>
+              <svg viewBox="0 0 16 16"><polygon points="8 1.5 10 6 15 6.5 11.5 9.5 12.5 14.5 8 12 3.5 14.5 4.5 9.5 1 6.5 6 6"/></svg>
+              <svg viewBox="0 0 16 16"><polygon points="8 1.5 10 6 15 6.5 11.5 9.5 12.5 14.5 8 12 3.5 14.5 4.5 9.5 1 6.5 6 6"/></svg>
+              <svg viewBox="0 0 16 16"><polygon points="8 1.5 10 6 15 6.5 11.5 9.5 12.5 14.5 8 12 3.5 14.5 4.5 9.5 1 6.5 6 6"/></svg>
+            </div>
+            <div class="testimonial-author">
+              <strong>Rachel K.</strong>
+              <span>Kitchen splashback, Local area</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA BANNER -->
+    <section class="cta-banner" aria-labelledby="cta-heading">
+      <div class="container cta-banner-inner">
+        <p class="section-label scroll-reveal" style="color: rgba(28,31,38,0.6);">Ready to transform your space?</p>
+        <h2 class="scroll-reveal scroll-reveal-delay-1" id="cta-heading">Let's Get Started.</h2>
+        <p class="scroll-reveal scroll-reveal-delay-2">Contact us today for a free, no-obligation quote. No pressure — just honest advice and expert tiling.</p>
+        <a href="contact.html" class="btn btn-dark scroll-reveal scroll-reveal-delay-3">Get Your Free Quote</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="footer-logo">OJ <span>Tiling</span></a>
+        <p>Professional tiling services for homes across the local area. Quality workmanship, honest pricing and a finish you'll be proud of.</p>
+      </div>
+      <nav class="footer-col" aria-label="Footer navigation">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h4>Get in Touch</h4>
+        <address>
+          <strong>OJ Tiling</strong>
+          Serving the local area<br>
+          and surrounding regions<br><br>
+          <a href="contact.html" style="color: var(--accent); font-family: var(--font-ui); font-size: 0.9rem;">Request a free quote →</a>
+        </address>
+      </div>
+    </div>
+    <div class="footer-bottom-bar">
+      <p>&copy; 2026 OJ Tiling. All rights reserved.</p>
+      <p>Professional Tiling Services</p>
+    </div>
+  </footer>
+
+  <script>
+    // Sticky header scroll class
+    const header = document.getElementById('site-header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mainNav = document.getElementById('main-nav');
+    menuBtn.addEventListener('click', () => {
+      const isOpen = mainNav.classList.toggle('open');
+      menuBtn.classList.toggle('active', isOpen);
+      menuBtn.setAttribute('aria-expanded', isOpen.toString());
+    });
+    document.querySelectorAll('.main-nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        mainNav.classList.remove('open');
+        menuBtn.classList.remove('active');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Scroll reveal
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.scroll-reveal').forEach(el => revealObserver.observe(el));
+  </script>
+
+</body>
+</html>

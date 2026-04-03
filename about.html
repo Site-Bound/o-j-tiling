@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="About OJ Tiling – a trusted local tiling specialist committed to quality workmanship, reliability and clean finishes across every project.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="About OJ Tiling | Expert Local Tilers">
+  <meta property="og:description" content="Get to know OJ Tiling – professional, reliable and dedicated to delivering flawless tiling results for homes across the local area.">
+  <meta property="og:type" content="website">
+  <title>About OJ Tiling | Expert Local Tilers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Semi+Condensed:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+  <style>
+    /* ===== VARIABLES ===== */
+    :root {
+      --bg-cream: #f4efe8;
+      --bg-dark: #1c1f26;
+      --bg-slate: #252b35;
+      --accent: #c8933a;
+      --accent-hover: #dba84e;
+      --text-primary: #1c1f26;
+      --text-secondary: #5c5650;
+      --text-light: #f4efe8;
+      --text-muted-light: rgba(244,239,232,0.65);
+      --border-light: #e8e0d5;
+      --border-gold: rgba(200,147,58,0.3);
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-ui: 'Barlow Semi Condensed', sans-serif;
+      --font-body: 'Lora', serif;
+      --transition: 0.3s ease;
+      --shadow: 0 4px 24px rgba(0,0,0,0.12);
+      --tile-grid:
+        linear-gradient(rgba(200,147,58,0.12) 2px, transparent 2px) 0 0 / 80px 80px,
+        linear-gradient(90deg, rgba(200,147,58,0.12) 2px, transparent 2px) 0 0 / 80px 80px;
+    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-body); background-color: var(--bg-cream); color: var(--text-primary); line-height: 1.75; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(32px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { opacity: 0; animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .delay-1 { animation-delay: 0.15s; }
+    .delay-2 { animation-delay: 0.32s; }
+    .scroll-reveal {
+      opacity: 0; transform: translateY(40px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .scroll-reveal.visible { opacity: 1; transform: translateY(0); }
+    .scroll-reveal-delay-1 { transition-delay: 0.12s; }
+    .scroll-reveal-delay-2 { transition-delay: 0.24s; }
+    .scroll-reveal-delay-3 { transition-delay: 0.36s; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+    .section-label {
+      display: inline-block; font-family: var(--font-ui); font-weight: 700;
+      font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1.25rem;
+    }
+    .btn { display: inline-block; font-family: var(--font-ui); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.9rem 2.2rem; border: 2px solid transparent; cursor: pointer; transition: var(--transition); }
+    .btn-primary { background: var(--accent); color: var(--bg-dark); border-color: var(--accent); }
+    .btn-primary:hover { background: transparent; color: var(--accent); }
+    .btn-light { background: var(--text-light); color: var(--bg-dark); border-color: var(--text-light); }
+    .btn-light:hover { background: transparent; color: var(--text-light); }
+
+    /* HEADER */
+    .site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: var(--bg-dark); border-bottom: 2px solid var(--accent); transition: var(--transition); }
+    .site-header.scrolled { background: rgba(28,31,38,0.96); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: var(--shadow); }
+    .header-inner { max-width: 1200px; margin: 0 auto; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .logo { font-family: var(--font-display); font-size: 1.75rem; letter-spacing: 0.06em; color: var(--text-light); flex-shrink: 0; }
+    .logo span { color: var(--accent); }
+    .main-nav ul { display: flex; align-items: center; gap: 2.25rem; }
+    .main-nav a { font-family: var(--font-ui); font-weight: 600; font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-light); transition: color var(--transition); position: relative; padding-bottom: 2px; }
+    .main-nav a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--accent); transition: width var(--transition); }
+    .main-nav a:hover { color: var(--accent); }
+    .main-nav a:hover::after { width: 100%; }
+    .nav-cta { background: var(--accent) !important; color: var(--bg-dark) !important; padding: 0.55rem 1.4rem !important; font-weight: 700 !important; }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover { background: var(--accent-hover) !important; color: var(--bg-dark) !important; }
+    .mobile-menu-btn { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 6px; }
+    .mobile-menu-btn span { display: block; width: 26px; height: 2px; background: var(--text-light); transition: var(--transition); transform-origin: center; }
+    .mobile-menu-btn.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .mobile-menu-btn.active span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .mobile-menu-btn.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    /* PAGE HERO */
+    .page-hero {
+      position: relative; min-height: 52vh; display: flex; align-items: flex-end;
+      background-color: var(--bg-dark); background-image: var(--tile-grid); overflow: hidden; padding-bottom: 4rem;
+    }
+    .page-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(28,31,38,0.4) 0%, rgba(28,31,38,0.75) 100%); }
+    .page-hero-content { position: relative; z-index: 1; padding-top: 72px; }
+    .breadcrumb { font-family: var(--font-ui); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted-light); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+    .breadcrumb a { color: var(--accent); transition: opacity var(--transition); }
+    .breadcrumb a:hover { opacity: 0.7; }
+    .breadcrumb span { color: rgba(244,239,232,0.3); }
+    .page-hero h1 { font-family: var(--font-display); font-size: clamp(3rem, 7vw, 6rem); letter-spacing: 0.02em; color: var(--text-light); line-height: 0.9; margin-bottom: 1.25rem; }
+    .page-hero h1 em { font-style: normal; color: var(--accent); }
+    .page-hero p { font-family: var(--font-body); font-style: italic; color: var(--text-muted-light); font-size: 1.05rem; max-width: 540px; }
+
+    /* WHO WE ARE */
+    .about-intro {
+      padding: 7rem 0;
+      background: var(--bg-cream);
+    }
+    .about-intro-inner {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 6rem;
+      align-items: center;
+    }
+    .about-graphic-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5px;
+    }
+    .about-tile-block {
+      height: 180px;
+      background-color: var(--bg-dark);
+      background-image: var(--tile-grid);
+      position: relative;
+      overflow: hidden;
+    }
+    .about-tile-block:first-child {
+      height: 240px;
+    }
+    .about-tile-block::after {
+      content: attr(data-label);
+      position: absolute;
+      bottom: 1rem;
+      left: 1.25rem;
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .about-tile-accent {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--accent);
+    }
+    .about-stat-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5px;
+      margin-top: 1.5px;
+    }
+    .about-stat {
+      background: var(--bg-slate);
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .about-stat-number {
+      font-family: var(--font-display);
+      font-size: 2.75rem;
+      color: var(--accent);
+      line-height: 1;
+      letter-spacing: 0.02em;
+    }
+    .about-stat-label {
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted-light);
+      margin-top: 0.35rem;
+    }
+    .about-copy h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+      letter-spacing: 0.02em;
+      color: var(--text-primary);
+      line-height: 0.95;
+      margin-bottom: 1.75rem;
+    }
+    .about-copy h2 em { font-style: normal; color: var(--accent); }
+    .about-copy p {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      line-height: 1.85;
+      margin-bottom: 1.25rem;
+    }
+    .about-copy p strong {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .gold-rule { width: 60px; height: 3px; background: var(--accent); margin: 2rem 0; }
+
+    /* VALUES */
+    .values-section {
+      padding: 7rem 0;
+      background: var(--bg-dark);
+      background-image: var(--tile-grid);
+    }
+    .values-header {
+      text-align: center;
+      margin-bottom: 5rem;
+    }
+    .values-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 3.75rem);
+      letter-spacing: 0.03em;
+      color: var(--text-light);
+      line-height: 1;
+    }
+    .values-header p {
+      color: var(--text-muted-light);
+      font-size: 1rem;
+      max-width: 480px;
+      margin: 1rem auto 0;
+    }
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+    .value-item {
+      background: var(--bg-slate);
+      padding: 3rem 2.5rem;
+      position: relative;
+      transition: background var(--transition);
+    }
+    .value-item:hover { background: #2d3241; }
+    .value-number {
+      font-family: var(--font-display);
+      font-size: 5rem;
+      line-height: 1;
+      color: rgba(200,147,58,0.15);
+      letter-spacing: 0.02em;
+      margin-bottom: 1.5rem;
+      user-select: none;
+    }
+    .value-icon {
+      width: 44px;
+      height: 44px;
+      color: var(--accent);
+      margin-bottom: 1.25rem;
+    }
+    .value-item h3 {
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 1rem;
+    }
+    .value-item p {
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      color: var(--text-muted-light);
+      line-height: 1.8;
+    }
+    .value-bar {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .value-item:hover .value-bar { transform: scaleX(1); }
+
+    /* APPROACH */
+    .approach-section {
+      padding: 7rem 0;
+      background: var(--bg-cream);
+    }
+    .approach-inner {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+    .approach-copy h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+      letter-spacing: 0.02em;
+      color: var(--text-primary);
+      line-height: 0.95;
+      margin-bottom: 1.75rem;
+    }
+    .approach-copy h2 em { font-style: normal; color: var(--accent); }
+    .approach-copy p { font-size: 1rem; color: var(--text-secondary); line-height: 1.85; margin-bottom: 1.25rem; }
+    .process-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-top: 2.5rem;
+    }
+    .process-step {
+      display: flex;
+      gap: 1.5rem;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid var(--border-light);
+      position: relative;
+    }
+    .process-step:last-child { border-bottom: none; }
+    .step-number {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      color: var(--accent);
+      opacity: 0.5;
+      line-height: 1.2;
+      min-width: 40px;
+    }
+    .step-content h4 {
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      margin-bottom: 0.4rem;
+    }
+    .step-content p { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.7; margin: 0; }
+    .approach-graphic {
+      background-color: var(--bg-dark);
+      background-image: var(--tile-grid);
+      aspect-ratio: 4/5;
+      position: relative;
+      overflow: hidden;
+    }
+    .approach-graphic-inner {
+      position: absolute;
+      inset: 2rem;
+      border: 1px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .approach-graphic-text {
+      font-family: var(--font-display);
+      font-size: 5rem;
+      line-height: 1;
+      color: rgba(200,147,58,0.2);
+      letter-spacing: 0.05em;
+      text-align: center;
+      transform: rotate(-15deg);
+      user-select: none;
+    }
+    .approach-graphic::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--accent);
+    }
+
+    /* CTA */
+    .about-cta {
+      padding: 6rem 0;
+      background: var(--accent);
+      position: relative;
+      overflow: hidden;
+    }
+    .about-cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(28,31,38,0.1) 1px, transparent 1px) 0 0 / 60px 60px,
+        linear-gradient(90deg, rgba(28,31,38,0.1) 1px, transparent 1px) 0 0 / 60px 60px;
+    }
+    .about-cta-inner { position: relative; z-index: 1; text-align: center; }
+    .about-cta h2 { font-family: var(--font-display); font-size: clamp(2.5rem, 5vw, 4rem); letter-spacing: 0.03em; color: var(--bg-dark); line-height: 1; margin-bottom: 1rem; }
+    .about-cta p { font-family: var(--font-body); font-size: 1.05rem; color: rgba(28,31,38,0.75); margin-bottom: 2.5rem; }
+
+    /* FOOTER */
+    .site-footer { background: var(--bg-dark); color: var(--text-light); }
+    .footer-inner { max-width: 1200px; margin: 0 auto; padding: 4rem 2rem 3rem; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 4rem; }
+    .footer-logo { font-family: var(--font-display); font-size: 2rem; letter-spacing: 0.06em; margin-bottom: 1.25rem; display: block; }
+    .footer-logo span { color: var(--accent); }
+    .footer-brand p { font-family: var(--font-body); font-size: 0.88rem; color: var(--text-muted-light); line-height: 1.8; max-width: 290px; margin-bottom: 1.75rem; }
+    .footer-col h4 { font-family: var(--font-ui); font-weight: 700; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.5rem; }
+    .footer-col ul { display: flex; flex-direction: column; gap: 0.65rem; }
+    .footer-col a { font-family: var(--font-ui); font-size: 0.9rem; color: var(--text-muted-light); transition: color var(--transition); }
+    .footer-col a:hover { color: var(--accent); }
+    .footer-col address { font-style: normal; font-family: var(--font-body); font-size: 0.88rem; color: var(--text-muted-light); line-height: 1.8; }
+    .footer-col address strong { font-family: var(--font-ui); font-weight: 600; color: var(--text-light); display: block; margin-bottom: 0.25rem; }
+    .footer-bottom-bar { border-top: 1px solid var(--border-gold); max-width: 1200px; margin: 0 auto; padding: 1.5rem 2rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+    .footer-bottom-bar p { font-family: var(--font-ui); font-size: 0.78rem; color: rgba(244,239,232,0.35); }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .mobile-menu-btn { display: flex; }
+      .main-nav { position: fixed; top: 74px; left: 0; right: 0; background: var(--bg-dark); border-top: 1px solid var(--border-gold); padding: 1.75rem 2rem; transform: translateY(-110%); transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); z-index: 999; }
+      .main-nav.open { transform: translateY(0); }
+      .main-nav ul { flex-direction: column; gap: 1.25rem; align-items: flex-start; }
+      .main-nav a { font-size: 1rem; }
+      .about-intro-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .about-graphic-col { order: -1; }
+      .values-grid { grid-template-columns: 1fr; }
+      .approach-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .approach-graphic { display: none; }
+      .footer-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .footer-bottom-bar { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 1024px) {
+      .values-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">OJ <span>Tiling</span></a>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html" class="nav-cta">Get a Quote</a></li>
+        </ul>
+      </nav>
+      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+      <div class="container page-hero-content">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span>/</span>
+          <span aria-current="page">About</span>
+        </nav>
+        <h1 class="fade-up">About <em>OJ Tiling</em></h1>
+        <p class="fade-up delay-1">A trusted local tradesperson. Honest work, quality results, every time.</p>
+      </div>
+    </section>
+
+    <!-- WHO WE ARE -->
+    <section class="about-intro" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="about-intro-inner">
+
+          <div class="about-graphic-col scroll-reveal">
+            <div class="about-tile-block" data-label="Est. in the trade">
+              <div class="about-tile-accent"></div>
+            </div>
+            <div class="about-stat-row">
+              <div class="about-stat">
+                <div class="about-stat-number">100%</div>
+                <div class="about-stat-label">Insured</div>
+              </div>
+              <div class="about-stat">
+                <div class="about-stat-number">Free</div>
+                <div class="about-stat-label">Quotes</div>
+              </div>
+            </div>
+            <div class="about-tile-block" style="height: 140px" data-label="Quality guaranteed">
+              <div class="about-tile-accent"></div>
+            </div>
+          </div>
+
+          <div class="about-copy">
+            <p class="section-label scroll-reveal">Who We Are</p>
+            <h2 class="scroll-reveal scroll-reveal-delay-1" id="about-heading">Skilled hands.<br><em>Honest service.</em></h2>
+            <div class="gold-rule scroll-reveal scroll-reveal-delay-2"></div>
+            <p class="scroll-reveal scroll-reveal-delay-2">
+              OJ Tiling is a professional tiling service built on a simple idea: <strong>do the job properly, treat people fairly, and let the work speak for itself.</strong> We serve homeowners across the local area, taking on everything from single-room tile jobs to full wetroom installations.
+            </p>
+            <p class="scroll-reveal scroll-reveal-delay-3">
+              Every job we take on gets the same level of care and attention — whether it's a small repair or a complete bathroom transformation. We turn up when we say we will, we work cleanly, and we don't leave until the finish is right.
+            </p>
+            <p class="scroll-reveal scroll-reveal-delay-3">
+              This page will be updated with more details about OJ Tiling's background and story shortly — but if you'd like to know more in the meantime, please don't hesitate to get in touch.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- VALUES -->
+    <section class="values-section" aria-labelledby="values-heading">
+      <div class="container">
+        <div class="values-header">
+          <p class="section-label scroll-reveal">How We Work</p>
+          <h2 class="scroll-reveal scroll-reveal-delay-1" id="values-heading">Our Values</h2>
+          <p class="scroll-reveal scroll-reveal-delay-2">The principles that guide every job we take on.</p>
+        </div>
+        <div class="values-grid">
+
+          <div class="value-item scroll-reveal">
+            <div class="value-bar"></div>
+            <div class="value-number" aria-hidden="true">01</div>
+            <svg class="value-icon" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="22 4 26 16 40 16 29 24 33 36 22 28 11 36 15 24 4 16 18 16"/>
+            </svg>
+            <h3>Quality Workmanship</h3>
+            <p>We take pride in everything we produce. Straight grout lines, precise cuts and a clean finish aren't optional — they're the standard we hold ourselves to on every single job.</p>
+          </div>
+
+          <div class="value-item scroll-reveal scroll-reveal-delay-1">
+            <div class="value-bar"></div>
+            <div class="value-number" aria-hidden="true">02</div>
+            <svg class="value-icon" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="22" cy="22" r="18"/>
+              <polyline points="22 12 22 22 28 28"/>
+            </svg>
+            <h3>Reliability</h3>
+            <p>We show up when we say we will, we communicate clearly throughout the job and we don't leave customers waiting or wondering. Reliability isn't a selling point — it's just how we operate.</p>
+          </div>
+
+          <div class="value-item scroll-reveal scroll-reveal-delay-2">
+            <div class="value-bar"></div>
+            <div class="value-number" aria-hidden="true">03</div>
+            <svg class="value-icon" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 4L6 12v10c0 9.5 6.9 17.2 16 19 9.1-1.8 16-9.5 16-19V12L22 4z"/>
+              <polyline points="15 22 20 27 30 18"/>
+            </svg>
+            <h3>Honesty</h3>
+            <p>Our quotes are clear and transparent — no surprise add-ons after the fact. If we spot something that needs attention beyond the scope of the job, we'll tell you about it upfront.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- APPROACH -->
+    <section class="approach-section" aria-labelledby="approach-heading">
+      <div class="container">
+        <div class="approach-inner">
+          <div class="approach-copy">
+            <p class="section-label scroll-reveal">The OJ Tiling Approach</p>
+            <h2 class="scroll-reveal scroll-reveal-delay-1" id="approach-heading">How every <em>project</em> unfolds.</h2>
+            <p class="scroll-reveal scroll-reveal-delay-2">We believe a great tiling job starts well before the first tile goes down. Here's how we approach every project, from initial enquiry to finished room.</p>
+            <div class="process-steps scroll-reveal scroll-reveal-delay-2">
+              <div class="process-step">
+                <span class="step-number" aria-hidden="true">01</span>
+                <div class="step-content">
+                  <h4>Free Consultation &amp; Quote</h4>
+                  <p>We visit, listen to what you need and assess the space. You receive a clear, itemised quote — no pressure, no obligation.</p>
+                </div>
+              </div>
+              <div class="process-step">
+                <span class="step-number" aria-hidden="true">02</span>
+                <div class="step-content">
+                  <h4>Preparation</h4>
+                  <p>Good tiling starts with proper surface preparation. We check substrates, apply appropriate primers and ensure everything is ready before a tile is touched.</p>
+                </div>
+              </div>
+              <div class="process-step">
+                <span class="step-number" aria-hidden="true">03</span>
+                <div class="step-content">
+                  <h4>Careful Installation</h4>
+                  <p>Every tile is precisely placed, cut and levelled. We work methodically and cleanly throughout the job.</p>
+                </div>
+              </div>
+              <div class="process-step">
+                <span class="step-number" aria-hidden="true">04</span>
+                <div class="step-content">
+                  <h4>Finishing &amp; Sign-off</h4>
+                  <p>Grouting, silicone, clean-up and a final check. We don't consider the job done until you're happy with the result.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="approach-graphic scroll-reveal scroll-reveal-delay-1" aria-hidden="true">
+            <div class="approach-graphic-inner">
+              <div class="approach-graphic-text">OJ<br>TILING</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="about-cta" aria-labelledby="about-cta-heading">
+      <div class="container about-cta-inner">
+        <p class="section-label scroll-reveal" style="color: rgba(28,31,38,0.6);">Let's work together</p>
+        <h2 class="scroll-reveal scroll-reveal-delay-1" id="about-cta-heading">Ready to discuss your project?</h2>
+        <p class="scroll-reveal scroll-reveal-delay-2">Get in touch for a free, no-obligation quote. We're always happy to talk through a job before you commit to anything.</p>
+        <a href="contact.html" class="btn btn-dark scroll-reveal scroll-reveal-delay-3">Get Your Free Quote</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="footer-logo">OJ <span>Tiling</span></a>
+        <p>Professional tiling services for homes across the local area. Quality workmanship, honest pricing and a finish you'll be proud of.</p>
+      </div>
+      <nav class="footer-col" aria-label="Footer navigation">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h4>Get in Touch</h4>
+        <address>
+          <strong>OJ Tiling</strong>
+          Serving the local area<br>
+          and surrounding regions<br><br>
+          <a href="contact.html" style="color: var(--accent); font-family: var(--font-ui); font-size: 0.9rem;">Request a free quote →</a>
+        </address>
+      </div>
+    </div>
+    <div class="footer-bottom-bar">
+      <p>&copy; 2026 OJ Tiling. All rights reserved.</p>
+      <p>Professional Tiling Services</p>
+    </div>
+  </footer>
+
+  <script>
+    const header = document.getElementById('site-header');
+    window.addEventListener('scroll', () => { header.classList.toggle('scrolled', window.scrollY > 60); }, { passive: true });
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mainNav = document.getElementById('main-nav');
+    menuBtn.addEventListener('click', () => {
+      const isOpen = mainNav.classList.toggle('open');
+      menuBtn.classList.toggle('active', isOpen);
+      menuBtn.setAttribute('aria-expanded', isOpen.toString());
+    });
+    document.querySelectorAll('.main-nav a').forEach(link => {
+      link.addEventListener('click', () => { mainNav.classList.remove('open'); menuBtn.classList.remove('active'); menuBtn.setAttribute('aria-expanded', 'false'); });
+    });
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); revealObserver.unobserve(entry.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.scroll-reveal').forEach(el => revealObserver.observe(el));
+  </script>
+
+</body>
+</html>

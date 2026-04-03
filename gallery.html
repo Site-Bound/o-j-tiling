@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="OJ Tiling gallery – a showcase of completed tiling projects including bathrooms, kitchens, wetrooms, floor tiling and splashbacks. Photos coming soon.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Project Gallery | OJ Tiling">
+  <meta property="og:description" content="Browse completed work by OJ Tiling – professional tiling projects across bathrooms, kitchens, floors and wetrooms.">
+  <meta property="og:type" content="website">
+  <title>Project Gallery | OJ Tiling</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Semi+Condensed:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #f4efe8;
+      --bg-dark: #1c1f26;
+      --bg-slate: #252b35;
+      --accent: #c8933a;
+      --accent-hover: #dba84e;
+      --text-primary: #1c1f26;
+      --text-secondary: #5c5650;
+      --text-light: #f4efe8;
+      --text-muted-light: rgba(244,239,232,0.65);
+      --border-light: #e8e0d5;
+      --border-gold: rgba(200,147,58,0.3);
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-ui: 'Barlow Semi Condensed', sans-serif;
+      --font-body: 'Lora', serif;
+      --transition: 0.3s ease;
+      --shadow: 0 4px 24px rgba(0,0,0,0.12);
+      --tile-grid:
+        linear-gradient(rgba(200,147,58,0.12) 2px, transparent 2px) 0 0 / 80px 80px,
+        linear-gradient(90deg, rgba(200,147,58,0.12) 2px, transparent 2px) 0 0 / 80px 80px;
+    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-body); background-color: var(--bg-cream); color: var(--text-primary); line-height: 1.75; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-up { opacity: 0; animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .delay-1 { animation-delay: 0.15s; }
+    .delay-2 { animation-delay: 0.32s; }
+    .scroll-reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+    .scroll-reveal.visible { opacity: 1; transform: translateY(0); }
+    .scroll-reveal-delay-1 { transition-delay: 0.1s; }
+    .scroll-reveal-delay-2 { transition-delay: 0.2s; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+    .section-label { display: inline-block; font-family: var(--font-ui); font-weight: 700; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.25rem; }
+    .btn { display: inline-block; font-family: var(--font-ui); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.9rem 2.2rem; border: 2px solid transparent; cursor: pointer; transition: var(--transition); }
+    .btn-primary { background: var(--accent); color: var(--bg-dark); border-color: var(--accent); }
+    .btn-primary:hover { background: transparent; color: var(--accent); }
+    .btn-dark { background: var(--bg-dark); color: var(--text-light); border-color: var(--bg-dark); }
+    .btn-dark:hover { background: transparent; color: var(--bg-dark); }
+
+    /* HEADER */
+    .site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: var(--bg-dark); border-bottom: 2px solid var(--accent); transition: var(--transition); }
+    .site-header.scrolled { background: rgba(28,31,38,0.96); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: var(--shadow); }
+    .header-inner { max-width: 1200px; margin: 0 auto; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .logo { font-family: var(--font-display); font-size: 1.75rem; letter-spacing: 0.06em; color: var(--text-light); flex-shrink: 0; }
+    .logo span { color: var(--accent); }
+    .main-nav ul { display: flex; align-items: center; gap: 2.25rem; }
+    .main-nav a { font-family: var(--font-ui); font-weight: 600; font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-light); transition: color var(--transition); position: relative; padding-bottom: 2px; }
+    .main-nav a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--accent); transition: width var(--transition); }
+    .main-nav a:hover { color: var(--accent); }
+    .main-nav a:hover::after { width: 100%; }
+    .nav-cta { background: var(--accent) !important; color: var(--bg-dark) !important; padding: 0.55rem 1.4rem !important; font-weight: 700 !important; }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover { background: var(--accent-hover) !important; color: var(--bg-dark) !important; }
+    .mobile-menu-btn { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 6px; }
+    .mobile-menu-btn span { display: block; width: 26px; height: 2px; background: var(--text-light); transition: var(--transition); transform-origin: center; }
+    .mobile-menu-btn.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .mobile-menu-btn.active span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .mobile-menu-btn.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    /* PAGE HERO */
+    .page-hero { position: relative; min-height: 52vh; display: flex; align-items: flex-end; background-color: var(--bg-dark); background-image: var(--tile-grid); overflow: hidden; padding-bottom: 4rem; }
+    .page-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(28,31,38,0.4) 0%, rgba(28,31,38,0.75) 100%); }
+    .page-hero-content { position: relative; z-index: 1; padding-top: 72px; }
+    .breadcrumb { font-family: var(--font-ui); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted-light); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+    .breadcrumb a { color: var(--accent); transition: opacity var(--transition); }
+    .breadcrumb a:hover { opacity: 0.7; }
+    .breadcrumb span { color: rgba(244,239,232,0.3); }
+    .page-hero h1 { font-family: var(--font-display); font-size: clamp(3rem, 7vw, 6rem); letter-spacing: 0.02em; color: var(--text-light); line-height: 0.9; margin-bottom: 1.25rem; }
+    .page-hero h1 em { font-style: normal; color: var(--accent); }
+    .page-hero p { font-family: var(--font-body); font-style: italic; color: var(--text-muted-light); font-size: 1.05rem; max-width: 540px; }
+
+    /* NOTICE BANNER */
+    .gallery-notice {
+      background: var(--bg-slate);
+      border-top: 3px solid var(--accent);
+      padding: 1.75rem 0;
+    }
+    .gallery-notice-inner {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+    .notice-icon {
+      width: 32px;
+      height: 32px;
+      min-width: 32px;
+      color: var(--accent);
+    }
+    .gallery-notice p {
+      font-family: var(--font-ui);
+      font-size: 0.9rem;
+      color: var(--text-muted-light);
+      line-height: 1.6;
+    }
+    .gallery-notice p strong { color: var(--text-light); }
+
+    /* FILTER BAR */
+    .filter-bar {
+      padding: 2rem 0;
+      background: white;
+      border-bottom: 1px solid var(--border-light);
+      position: sticky;
+      top: 72px;
+      z-index: 100;
+    }
+    .filter-inner {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .filter-label {
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-right: 0.5rem;
+    }
+    .filter-btn {
+      font-family: var(--font-ui);
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.5rem 1.1rem;
+      border: 1px solid var(--border-light);
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--bg-dark);
+      color: var(--text-light);
+      border-color: var(--bg-dark);
+    }
+    .filter-btn.active { border-color: var(--accent); }
+
+    /* GALLERY GRID */
+    .gallery-section {
+      padding: 5rem 0 7rem;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+    .gallery-item {
+      position: relative;
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      cursor: default;
+    }
+    .gallery-item:nth-child(4n+1) { aspect-ratio: 1; }
+    .gallery-item:nth-child(7) { aspect-ratio: 16/9; grid-column: span 2; }
+    .gallery-item:nth-child(12) { aspect-ratio: 16/9; grid-column: span 2; }
+    .gallery-tile-bg {
+      position: absolute;
+      inset: 0;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .gallery-item:hover .gallery-tile-bg { transform: scale(1.04); }
+
+    /* Each unique tile pattern */
+    .pattern-marble {
+      background:
+        linear-gradient(145deg, #e8e4dc 0%, #d4cfc4 25%, #ede9e1 40%, #c8c3b8 55%, #e8e4dc 70%, #ddd9d0 100%);
+    }
+    .pattern-marble::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(rgba(180,170,155,0.4) 1px, transparent 1px) 0 0 / 80px 80px,
+        linear-gradient(90deg, rgba(180,170,155,0.4) 1px, transparent 1px) 0 0 / 80px 80px;
+    }
+    .pattern-charcoal {
+      background: linear-gradient(135deg, #2a2d35 0%, #1c1f26 50%, #232830 100%);
+      background-image: var(--tile-grid);
+    }
+    .pattern-terracotta {
+      background:
+        linear-gradient(rgba(180,90,50,0.3) 1px, transparent 1px) 0 0 / 60px 60px,
+        linear-gradient(90deg, rgba(180,90,50,0.3) 1px, transparent 1px) 0 0 / 60px 60px,
+        linear-gradient(135deg, #c47048 0%, #b86040 50%, #d07850 100%);
+    }
+    .pattern-metro {
+      background-color: #4a7fa0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.15) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.15) 1px, transparent 1px);
+      background-size: 80px 40px, 80px 40px;
+    }
+    .pattern-checker {
+      background: repeating-conic-gradient(#f4efe8 0% 25%, var(--bg-dark) 0% 50%) 0 0 / 60px 60px;
+    }
+    .pattern-herringbone {
+      background-color: #d4c8b5;
+      background-image:
+        repeating-linear-gradient(45deg, rgba(100,90,75,0.25) 0, rgba(100,90,75,0.25) 1px, transparent 0, transparent 50%),
+        repeating-linear-gradient(135deg, rgba(100,90,75,0.25) 0, rgba(100,90,75,0.25) 1px, transparent 0, transparent 50%);
+      background-size: 20px 20px;
+    }
+    .pattern-gold-mosaic {
+      background-color: var(--bg-dark);
+      background-image:
+        linear-gradient(rgba(200,147,58,0.6) 2px, transparent 2px) 0 0 / 24px 24px,
+        linear-gradient(90deg, rgba(200,147,58,0.6) 2px, transparent 2px) 0 0 / 24px 24px;
+    }
+    .pattern-greige {
+      background:
+        linear-gradient(rgba(160,150,135,0.2) 1px, transparent 1px) 0 0 / 100px 100px,
+        linear-gradient(90deg, rgba(160,150,135,0.2) 1px, transparent 1px) 0 0 / 100px 100px,
+        linear-gradient(135deg, #e0d8cc 0%, #d5cec3 50%, #e5ddd1 100%);
+    }
+    .pattern-slate {
+      background:
+        linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px) 0 0 / 80px 80px,
+        linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px) 0 0 / 80px 80px,
+        linear-gradient(135deg, #3a3f4a 0%, #2c3038 50%, #40454f 100%);
+    }
+    .pattern-white-hex {
+      background-color: #f0ece4;
+      background-image: radial-gradient(circle, rgba(200,147,58,0.12) 1px, transparent 1px);
+      background-size: 30px 30px;
+    }
+    .pattern-concrete {
+      background: linear-gradient(135deg, #8a8880 0%, #7a7870 30%, #909088 60%, #888078 100%);
+    }
+    .pattern-coastal {
+      background:
+        linear-gradient(rgba(255,255,255,0.12) 1px, transparent 1px) 0 0 / 60px 40px,
+        linear-gradient(90deg, rgba(255,255,255,0.12) 1px, transparent 1px) 0 0 / 60px 40px,
+        linear-gradient(135deg, #5b8fa8 0%, #4a7a94 50%, #6b9fb8 100%);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(28,31,38,0.92) 0%, rgba(28,31,38,0.3) 40%, transparent 70%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.5rem;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-overlay-tag {
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+    .gallery-overlay-title {
+      font-family: var(--font-ui);
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--text-light);
+      letter-spacing: 0.04em;
+    }
+
+    /* PLACEHOLDER MESSAGE */
+    .gallery-placeholder-msg {
+      padding: 5rem 0;
+      background: var(--bg-dark);
+      background-image: var(--tile-grid);
+      text-align: center;
+    }
+    .gallery-placeholder-msg h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: 0.03em;
+      color: var(--text-light);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+    .gallery-placeholder-msg p {
+      color: var(--text-muted-light);
+      font-size: 1rem;
+      max-width: 520px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.8;
+    }
+
+    /* CTA */
+    .gallery-cta {
+      padding: 6rem 0;
+      background: var(--accent);
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+    .gallery-cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(28,31,38,0.1) 1px, transparent 1px) 0 0 / 60px 60px,
+        linear-gradient(90deg, rgba(28,31,38,0.1) 1px, transparent 1px) 0 0 / 60px 60px;
+    }
+    .gallery-cta-inner { position: relative; z-index: 1; }
+    .gallery-cta h2 { font-family: var(--font-display); font-size: clamp(2.5rem, 5vw, 4rem); letter-spacing: 0.03em; color: var(--bg-dark); line-height: 1; margin-bottom: 1rem; }
+    .gallery-cta p { font-family: var(--font-body); font-size: 1.05rem; color: rgba(28,31,38,0.75); margin-bottom: 2.5rem; }
+
+    /* FOOTER */
+    .site-footer { background: var(--bg-dark); color: var(--text-light); }
+    .footer-inner { max-width: 1200px; margin: 0 auto; padding: 4rem 2rem 3rem; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 4rem; }
+    .footer-logo { font-family: var(--font-display); font-size: 2rem; letter-spacing: 0.06em; margin-bottom: 1.25rem; display: block; }
+    .footer-logo span { color: var(--accent); }
+    .footer-brand p { font-family: var(--font-body); font-size: 0.88rem; color: var(--text-muted-light); line-height: 1.8; max-width: 290px; }
+    .footer-col h4 { font-family: var(--font-ui); font-weight: 700; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.5rem; }
+    .footer-col ul { display: flex; flex-direction: column; gap: 0.65rem; }
+    .footer-col a { font-family: var(--font-ui); font-size: 0.9rem; color: var(--text-muted-light); transition: color var(--transition); }
+    .footer-col a:hover { color: var(--accent); }
+    .footer-col address { font-style: normal; font-family: var(--font-body); font-size: 0.88rem; color: var(--text-muted-light); line-height: 1.8; }
+    .footer-col address strong { font-family: var(--font-ui); font-weight: 600; color: var(--text-light); display: block; margin-bottom: 0.25rem; }
+    .footer-bottom-bar { border-top: 1px solid var(--border-gold); max-width: 1200px; margin: 0 auto; padding: 1.5rem 2rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+    .footer-bottom-bar p { font-family: var(--font-ui); font-size: 0.78rem; color: rgba(244,239,232,0.35); }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .mobile-menu-btn { display: flex; }
+      .main-nav { position: fixed; top: 74px; left: 0; right: 0; background: var(--bg-dark); border-top: 1px solid var(--border-gold); padding: 1.75rem 2rem; transform: translateY(-110%); transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); z-index: 999; }
+      .main-nav.open { transform: translateY(0); }
+      .main-nav ul { flex-direction: column; gap: 1.25rem; align-items: flex-start; }
+      .main-nav a { font-size: 1rem; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-item:nth-child(7), .gallery-item:nth-child(12) { grid-column: span 1; aspect-ratio: 4/3; }
+      .gallery-item:nth-child(4n+1) { aspect-ratio: 4/3; }
+      .footer-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .footer-bottom-bar { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 480px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-item { aspect-ratio: 4/3 !important; grid-column: span 1 !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">OJ <span>Tiling</span></a>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html" class="nav-cta">Get a Quote</a></li>
+        </ul>
+      </nav>
+      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+      <div class="container page-hero-content">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span>/</span>
+          <span aria-current="page">Gallery</span>
+        </nav>
+        <h1 class="fade-up">Our <em>Work</em></h1>
+        <p class="fade-up delay-1">A showcase of completed tiling projects — from bathroom renovations to full wetroom installations.</p>
+      </div>
+    </section>
+
+    <!-- NOTICE -->
+    <div class="gallery-notice">
+      <div class="container gallery-notice-inner">
+        <svg class="notice-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="16" cy="16" r="13"/>
+          <line x1="16" y1="12" x2="16" y2="16"/>
+          <line x1="16" y1="20" x2="16" y2="21"/>
+        </svg>
+        <p><strong>Gallery coming soon.</strong> Project photography is being compiled and will be added shortly. The tiles shown below represent the range of styles and finishes we work with — real project photos will replace these soon.</p>
+      </div>
+    </div>
+
+    <!-- FILTER BAR -->
+    <nav class="filter-bar" aria-label="Gallery filter">
+      <div class="container filter-inner">
+        <span class="filter-label">Filter by:</span>
+        <button class="filter-btn active" data-filter="all">All Projects</button>
+        <button class="filter-btn" data-filter="bathroom">Bathrooms</button>
+        <button class="filter-btn" data-filter="floor">Floor Tiling</button>
+        <button class="filter-btn" data-filter="kitchen">Kitchens</button>
+        <button class="filter-btn" data-filter="wetroom">Wetrooms</button>
+      </div>
+    </nav>
+
+    <!-- GALLERY -->
+    <section class="gallery-section" aria-labelledby="gallery-heading">
+      <div class="container">
+        <h2 id="gallery-heading" class="section-label scroll-reveal" style="display: block; margin-bottom: 2rem;">Completed Projects</h2>
+        <div class="gallery-grid">
+
+          <div class="gallery-item scroll-reveal" data-category="bathroom">
+            <div class="gallery-tile-bg pattern-marble"></div>
+            <div class="gallery-overlay">
+              <span class="gallery-overlay-tag">Bathroom</span>
+              <span class="gallery-overlay-title">Marble-effect bathroom renovation</span>
+            </div>
+          </div>
+
+          <div class="gallery-item scroll-reveal scroll-reveal-delay-1" data-category="floor">
+            <div class="gallery-tile-bg pattern-charcoal"></div>
+            <div class="gallery-overlay">
+              <span class="gallery-overlay-tag">Floor Tiling</span>
+              <span class="gallery-overlay-title">Large format dark porcelain floor</span>
+            </div>
+          </div>
+
+          <div class="gallery-item scroll-reveal scroll-reveal-delay-2" data-category="bathroom">
+            <div class="gallery-tile-bg pattern-terracotta"></div>
+            <div class="gallery-overlay">
+              <span class="gallery-overlay-tag">Bathroom</span>
+              <span class="gallery-overlay-title">Warm terracotta bathroom floor</span>
+            </div>
+          </div>
+
+          <div class="gallery-item scroll-reveal" data-category="kitchen">
+            <div class="gallery-tile-bg pattern-metro"></div>
+            <div class="gallery-overlay">
+              <span class="gallery-overlay-tag">Kitchen</span>
+              <span class="gallery-overlay-title">Classic metro tile splashback</span>
+            </div>
+          </div>
+
+          <div class="gallery-item scroll-reveal scroll-reveal-delay-1" data-category="floor">
+            <div class="gallery-tile-bg pattern-checker"></div>
+            <div class="gallery-overlay">
+              <span class="gallery-overlay-tag">Floor Tiling</span>
+              <span class="gallery-overlay-title">Victorian-style hallway checker tiles</span>
+            </div>
+          </div>
+
+          <div class="gallery-item scroll-reveal scroll-reveal-delay-2" data-category="bathroom">
+            <div class="gallery-tile-bg pattern-herringbone"></div>
+            <div class="gallery-overlay">
+              <span class="gallery-overlay-tag">Bathroom</span>
+              <span class="gallery-overlay-title">Herringbone pattern shower floor</span>
+            </div>
+          </div>
+
+          <div class="gallery-item scroll-reveal" data-category="wetroom">
+            <div class="gallery-tile-bg pattern-gold-mosaic"></div>
+            <div class="gallery-overlay">
+              <span class="gallery-overlay-tag">Wetroom</span>
+              <span class="gallery-overlay-title">Feature mosaic wetroom accent wall</span>
+            </div>
+          </div>
+
+          <div class="gallery-item scroll-reveal scroll-reveal-delay-1" data-category="floor">
+            <div class="gallery-tile-bg pattern-greige"></div>
+            <div class="gallery-overlay">
+              <span class="gallery-overlay-tag">Floor Tiling</span>
+              <span class="gallery-overlay-title">Neutral greige open-plan floor</span>
+            </div>
+          </div>
+
+          <div class="gallery-item scroll-reveal scroll-reveal-delay-2" data-category="wetroom">
+            <div class="gallery-tile-bg pattern-slate"></div>
+            <div class="gallery-overlay">
+              <span class="gallery-overlay-tag">Wetroom</span>
+              <span class="gallery-overlay-title">Full slate-effect wetroom installation</span>
+            </div>
+          </div>
+
+          <div class="gallery-item scroll-reveal" data-category="bathroom">
+            <div class="gallery-tile-bg pattern-white-hex"></div>
+            <div class="gallery-overlay">
+              <span class="gallery-overlay-tag">Bathroom</span>
+              <span class="gallery-overlay-title">White hexagonal bathroom wall tiles</span>
+            </div>
+          </div>
+
+          <div class="gallery-item scroll-reveal scroll-reveal-delay-1" data-category="kitchen">
+            <div class="gallery-tile-bg pattern-concrete"></div>
+            <div class="gallery-overlay">
+              <span class="gallery-overlay-tag">Kitchen</span>
+              <span class="gallery-overlay-title">Concrete-effect kitchen splashback</span>
+            </div>
+          </div>
+
+          <div class="gallery-item scroll-reveal" data-category="bathroom">
+            <div class="gallery-tile-bg pattern-coastal"></div>
+            <div class="gallery-overlay">
+              <span class="gallery-overlay-tag">Bathroom</span>
+              <span class="gallery-overlay-title">Coastal blue full bathroom tiling</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PLACEHOLDER MESSAGE -->
+    <section class="gallery-placeholder-msg" aria-labelledby="placeholder-heading">
+      <div class="container">
+        <p class="section-label scroll-reveal">Coming Soon</p>
+        <h2 class="scroll-reveal scroll-reveal-delay-1" id="placeholder-heading">Real project photos on the way</h2>
+        <p class="scroll-reveal scroll-reveal-delay-2">We're in the process of photographing completed work to showcase here. If you'd like to see examples relevant to your project, please get in touch — we'd be happy to discuss what we've worked on.</p>
+        <a href="contact.html" class="btn btn-primary scroll-reveal scroll-reveal-delay-2">Get in Touch</a>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="gallery-cta" aria-labelledby="gallery-cta-heading">
+      <div class="container gallery-cta-inner">
+        <p class="section-label scroll-reveal" style="color: rgba(28,31,38,0.6);">Start your project</p>
+        <h2 class="scroll-reveal scroll-reveal-delay-1" id="gallery-cta-heading">Like what you see?</h2>
+        <p class="scroll-reveal scroll-reveal-delay-2">Get in touch for a free quote on your tiling project. No obligation — just honest advice.</p>
+        <a href="contact.html" class="btn btn-dark scroll-reveal scroll-reveal-delay-2">Get Your Free Quote</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="footer-logo">OJ <span>Tiling</span></a>
+        <p>Professional tiling services for homes across the local area. Quality workmanship, honest pricing and a finish you'll be proud of.</p>
+      </div>
+      <nav class="footer-col" aria-label="Footer navigation">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h4>Get in Touch</h4>
+        <address>
+          <strong>OJ Tiling</strong>
+          Serving the local area<br>
+          and surrounding regions<br><br>
+          <a href="contact.html" style="color: var(--accent); font-family: var(--font-ui); font-size: 0.9rem;">Request a free quote →</a>
+        </address>
+      </div>
+    </div>
+    <div class="footer-bottom-bar">
+      <p>&copy; 2026 OJ Tiling. All rights reserved.</p>
+      <p>Professional Tiling Services</p>
+    </div>
+  </footer>
+
+  <script>
+    const header = document.getElementById('site-header');
+    window.addEventListener('scroll', () => { header.classList.toggle('scrolled', window.scrollY > 60); }, { passive: true });
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mainNav = document.getElementById('main-nav');
+    menuBtn.addEventListener('click', () => {
+      const isOpen = mainNav.classList.toggle('open');
+      menuBtn.classList.toggle('active', isOpen);
+      menuBtn.setAttribute('aria-expanded', isOpen.toString());
+    });
+    document.querySelectorAll('.main-nav a').forEach(link => {
+      link.addEventListener('click', () => { mainNav.classList.remove('open'); menuBtn.classList.remove('active'); menuBtn.setAttribute('aria-expanded', 'false'); });
+    });
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); revealObserver.unobserve(entry.target); } });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.scroll-reveal').forEach(el => revealObserver.observe(el));
+
+    // Filter buttons
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        galleryItems.forEach(item => {
+          if (filter === 'all' || item.dataset.category === filter) {
+            item.style.display = '';
+          } else {
+            item.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
