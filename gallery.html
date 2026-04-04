@@ -350,8 +350,8 @@
     @media (max-width: 768px) {
       body { padding-top: 64px; }
       .mobile-menu-btn { display: flex; }
-      .main-nav { position: absolute; top: 100%; left: 0; right: 0; background: var(--bg-dark); border-top: 1px solid var(--border-gold); padding: 1.75rem 2rem; transform: translateY(-110%); transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); z-index: 999; pointer-events: none; }
-      .main-nav.open { transform: translateY(0); pointer-events: auto; }
+      .main-nav { position: absolute; top: 100%; left: 0; right: 0; background: var(--bg-dark); border-top: 1px solid var(--border-gold); padding: 1.75rem 2rem; transform: translateY(-110%); visibility: hidden; transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s 0.4s; z-index: 999; pointer-events: none; }
+      .main-nav.open { transform: translateY(0); visibility: visible; transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s; pointer-events: auto; }
       .main-nav ul { flex-direction: column; gap: 1.25rem; align-items: flex-start; }
       .main-nav a { font-size: 1rem; }
       .nav-cta { display: none !important; }
