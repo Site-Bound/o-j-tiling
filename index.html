@@ -158,7 +158,7 @@
     .site-header {
       position: fixed;
       top: 0; left: 0; right: 0;
-      z-index: 1000;
+      z-index: 9999;
       background: var(--bg-dark);
       border-bottom: 2px solid var(--accent);
       transition: var(--transition);
@@ -291,24 +291,6 @@
       mask-image: radial-gradient(ellipse at 60% 50%, black 20%, transparent 70%);
       -webkit-mask-image: radial-gradient(ellipse at 60% 50%, black 20%, transparent 70%);
     }
-    .hero-accent-square {
-      position: absolute;
-      right: 8%;
-      top: 15%;
-      width: 160px;
-      height: 160px;
-      border: 2px solid var(--accent);
-      opacity: 0.25;
-    }
-    .hero-accent-square-inner {
-      position: absolute;
-      right: 9.5%;
-      top: 16.5%;
-      width: 120px;
-      height: 120px;
-      border: 1px solid var(--accent);
-      opacity: 0.15;
-    }
     .hero-content {
       position: relative;
       z-index: 2;
@@ -339,7 +321,7 @@
     }
     .hero-title {
       font-family: var(--font-display);
-      font-size: clamp(4.5rem, 11vw, 9.5rem);
+      font-size: clamp(3.5rem, 5.5vw, 5rem);
       line-height: 0.88;
       letter-spacing: 0.02em;
       color: var(--text-light);
@@ -801,6 +783,7 @@
       .trust-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 768px) {
+      body { padding-top: 64px; }
       .mobile-menu-btn { display: flex; }
       .main-nav {
         position: absolute;
@@ -820,9 +803,9 @@
       .header-inner { min-height: 64px; padding: 0 16px; }
       .logo { font-family: var(--font-ui); font-weight: 700; font-size: 20px; color: var(--accent); }
       .logo span { color: var(--accent); }
-      .hero { min-height: 100vh; min-height: 100svh; align-items: flex-start; }
-      .hero-content { padding: 80px 20px 3rem; }
-      .hero-title { font-size: clamp(2.8rem, 10vw, 3.2rem); line-height: 0.9; margin-bottom: 0.9rem; }
+      .hero { height: calc(100vh - 64px); }
+      .hero-content { padding: 1.5rem 20px; }
+      .hero-title { font-size: clamp(3.5rem, 9vw, 4rem); line-height: 0.9; margin-bottom: 0.9rem; }
       .hero-eyebrow { margin-bottom: 0.75rem; }
       .hero-subtitle { font-size: 0.95rem; margin-bottom: 1.5rem; max-width: 100%; }
       .hero-columns { gap: 1.5rem; }
@@ -831,7 +814,7 @@
       .testimonials-grid { grid-template-columns: 1fr; }
       .footer-inner { grid-template-columns: 1fr; gap: 2.5rem; }
       .footer-bottom-bar { flex-direction: column; align-items: flex-start; }
-      .hero-tile-decor, .hero-accent-square, .hero-accent-square-inner { display: none; }
+      .hero-tile-decor { display: none; }
     }
     @media (max-width: 480px) {
       .trust-grid { grid-template-columns: 1fr; }
@@ -867,8 +850,6 @@
       <div class="hero-tile-grid"></div>
       <div class="hero-vignette"></div>
       <div class="hero-tile-decor" aria-hidden="true"></div>
-      <div class="hero-accent-square" aria-hidden="true"></div>
-      <div class="hero-accent-square-inner" aria-hidden="true"></div>
       <div class="hero-content">
         <div class="hero-columns">
           <div class="hero-text-col">
