@@ -176,7 +176,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 72px;
+      min-height: 72px;
     }
     .logo {
       font-family: var(--font-display);
@@ -220,6 +220,8 @@
     }
     .nav-cta::after { display: none !important; }
     .nav-cta:hover { background: var(--accent-hover) !important; color: var(--bg-dark) !important; }
+    .main-nav a.nav-active { color: var(--accent); }
+    .main-nav a.nav-active::after { width: 100%; }
     .mobile-menu-btn {
       display: none;
       flex-direction: column;
@@ -799,16 +801,17 @@
     @media (max-width: 768px) {
       .mobile-menu-btn { display: flex; }
       .main-nav {
-        position: fixed;
-        top: 74px; left: 0; right: 0;
+        position: absolute;
+        top: 100%; left: 0; right: 0;
         background: var(--bg-dark);
         border-top: 1px solid var(--border-gold);
         padding: 1.75rem 2rem;
         transform: translateY(-110%);
         transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
         z-index: 999;
+        pointer-events: none;
       }
-      .main-nav.open { transform: translateY(0); }
+      .main-nav.open { transform: translateY(0); pointer-events: auto; }
       .main-nav ul { flex-direction: column; gap: 1.25rem; align-items: flex-start; }
       .main-nav a { font-size: 1rem; }
       .nav-cta { padding: 0.7rem 1.5rem !important; }
@@ -823,6 +826,7 @@
     }
     @media (max-width: 480px) {
       .trust-grid { grid-template-columns: 1fr; }
+      .logo { font-size: clamp(1.25rem, 5vw, 1.75rem); }
     }
   </style>
 </head>
@@ -1167,6 +1171,15 @@
         menuBtn.classList.remove('active');
         menuBtn.setAttribute('aria-expanded', 'false');
       });
+    });
+
+    // Active page indicator
+    const _page = location.pathname.split('/').pop() || 'index.html';
+    document.querySelectorAll('.main-nav a').forEach(link => {
+      const href = link.getAttribute('href').split('#')[0];
+      if (href === _page || (!_page && href === 'index.html')) {
+        link.classList.add('nav-active');
+      }
     });
 
     // Scroll reveal
